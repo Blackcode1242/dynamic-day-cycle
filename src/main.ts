@@ -185,9 +185,9 @@ function wire() {
     }
   }
 
-  async function commitMap(changes: Partial<MapConfig>) {
-    if (!isGM || !sceneReady || !selectedMapId) return;
-    const mapId = selectedMapId;
+  async function commitMap(changes: Partial<MapConfig>, targetMapId = selectedMapId) {
+    if (!isGM || !sceneReady || !targetMapId) return;
+    const mapId = targetMapId;
     try {
       await OBR.scene.items.updateItems([mapId], drafts => {
         for (const draft of drafts) {
@@ -205,8 +205,9 @@ function wire() {
   }
 
   function commitMapSoon(changes: Partial<MapConfig>) {
+    const mapId = selectedMapId;
     window.clearTimeout(mapWriteTimer);
-    mapWriteTimer = window.setTimeout(() => { void commitMap(changes); }, 180);
+    mapWriteTimer = window.setTimeout(() => { void commitMap(changes, mapId); }, 180);
   }
 
   function refreshControls() {
