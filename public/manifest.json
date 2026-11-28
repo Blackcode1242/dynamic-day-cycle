@@ -1,8 +1,8 @@
 {
   "name": "Dynamic Day Cycle",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "manifest_version": 1,
-  "description": "Extensão que permite o mestre colocar dia e noite dentro de seus mapas.",
+  "description": "Extensão que permite ao mestre controlar o ciclo de dia e noite e filtros individuais por mapa.",
   "author": "Blackcode1242",
   "icon": "https://blackcode1242.github.io/dynamic-day-cycle/icon.svg",
   "background_url": "https://blackcode1242.github.io/dynamic-day-cycle/background.html",
@@ -10,7 +10,7 @@
     "title": "Dynamic Day Cycle",
     "icon": "https://blackcode1242.github.io/dynamic-day-cycle/icon.svg",
     "popover": "https://blackcode1242.github.io/dynamic-day-cycle/",
-    "height": 600,
+    "height": 620,
     "width": 420
   }
 }
