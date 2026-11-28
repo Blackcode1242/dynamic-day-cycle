@@ -8,7 +8,6 @@ const TAG = EXTENSION_ID + "/map-tint";
 const PAD = 50;
 
 type Geo = { x: number; y: number; width: number; height: number };
-type LocalEffect = { id: string; signature: string };
 type WantedEffect = { geo: Geo; config: MapConfig; hex: string };
 
 const TINT_SKSL = "uniform vec3 tint; half4 main(float2 coord) { return half4(tint, 1.0); }";
