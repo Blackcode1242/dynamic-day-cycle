@@ -173,10 +173,20 @@ function wire() {
     try {
       maps = await OBR.scene.items.getItems((item: Item) => item.layer === "MAP");
       const previous = selectedMapId || mapSelect.value;
-      mapSelect.innerHTML = maps.length
-        ? maps.map((item, index) => "<option value='" + item.id + "'>" +
-            String(item.name || "Mapa sem nome") + " (" + (index + 1) + ")</option>").join("")
-        : "<option value=''>Nenhum mapa encontrado</option>";
+      mapSelect.replaceChildren();
+      if (maps.length) {
+        maps.forEach((item, index) => {
+          const option = document.createElement("option");
+          option.value = item.id;
+          option.textContent = String(item.name || "Mapa sem nome") + " (" + (index + 1) + ")";
+          mapSelect.append(option);
+        });
+      } else {
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = "Nenhum mapa encontrado";
+        mapSelect.append(option);
+      }
       selectedMapId = maps.some(item => item.id === previous) ? previous : (maps[0]?.id ?? "");
       mapSelect.value = selectedMapId;
       await refreshSelectedMap();
@@ -225,7 +235,7 @@ function wire() {
     toggleEl.textContent = clock.running ? "⏸ Pausar" : "▶ Iniciar";
     const lock = !isGM || !sceneReady;
     for (const element of document.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>("input, select, button")) {
-      if (element !== enabledEl) element.disabled = lock;
+      if (element !== enabledEl && !element.classList.contains("tab-btn")) element.disabled = lock;
     }
     roMsg.hidden = isGM || !sceneReady;
     noScene.hidden = sceneReady;
@@ -313,7 +323,9 @@ function wire() {
     await refreshMaps();
     refreshControls();
   });
-  OBR.scene.items.onChange(() => { void refreshMaps(); });
+  OBR.scene.items.onChange(items => {
+    if (items.some(item => item.layer === "MAP")) void refreshMaps();
+  });
   OBR.player.onChange(player => {
     isGM = player.role === "GM";
     refreshControls();
