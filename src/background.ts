@@ -30,7 +30,8 @@ function rgbUniform(hex: string) {
 }
 
 function filterZIndex(priority: ClockState["visualPriority"]) {
-  return priority === "day-cycle" ? 100 : -100;
+  // Mantém o filtro acima dos itens comuns e alterna apenas a posição relativa à Aura.
+  return priority === "day-cycle" ? 1000001 : 1000000;
 }
 
 async function mapBounds(map: Item): Promise<Geo | null> {
