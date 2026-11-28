@@ -19,7 +19,7 @@ let selectedMapConfig: MapConfig | null = null;
 function fmtDuration(seconds: number) {
   if (seconds < 90) return String(Math.round(seconds)) + " s";
   if (seconds < 5400) return String(Math.round(seconds / 60)) + " min";
-  return seconds / 3600.toFixed(1) + " h";
+  return (seconds / 3600).toFixed(1).replace(".", ",") + " h";
 }
 
 function speedLabel(speed: number) {
