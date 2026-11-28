@@ -175,7 +175,7 @@ const PALETTES: Record<Biome, { night: Rgb; predawn: Rgb; dawn: Rgb; day: Rgb; d
 
 function keyframes(c: ClockState, config: MapConfig): { h: number; rgb: Rgb }[] {
   const p = PALETTES[config.biome];
-  const d = config.transitionDuration / 60;
+  const d = Math.max(0.05, config.transitionDuration / 60);
   const wrap = (h: number) => ((h % 24) + 24) % 24;
   return [
     { h: c.sunrise - d, rgb: p.night },
