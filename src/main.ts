@@ -69,7 +69,7 @@ function render() {
     "<div class='divider'></div>",
     "<label for='visualPriority'>Prioridade visual em relação à Dynamic Aura</label>",
     "<select id='visualPriority'><option value='aura'>Dynamic Aura acima do filtro</option><option value='day-cycle'>Filtro acima da Dynamic Aura</option></select>",
-    "<p class='hint small'>Controla a ordem dos efeitos nas camadas compartilhadas pelas duas extensões.</p>",
+    "<p class='hint small'>A prioridade usa a ordem dentro da camada do Owlbear. Para comparação direta, use a mesma camada no mapa e na posição da luz do Aura.</p>",
     "<label for='stagger'>Variação das luzes do Aura <output id='staggerValue'></output></label>",
     "<input id='stagger' type='range' min='0' max='90' step='5'>",
     "</div>",
