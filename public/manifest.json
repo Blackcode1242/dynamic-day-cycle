@@ -1,14 +1,14 @@
 {
   "name": "Dynamic Day Cycle",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "manifest_version": 1,
   "description": "Extensão que permite ao mestre controlar o ciclo de dia e noite e filtros individuais por mapa.",
   "author": "Blackcode1242",
-  "icon": "https://blackcode1242.github.io/dynamic-day-cycle/icon.svg",
+  "icon": "https://blackcode1242.github.io/dynamic-day-cycle/icon-v0.4.1.svg",
   "background_url": "https://blackcode1242.github.io/dynamic-day-cycle/background.html",
   "action": {
     "title": "Dynamic Day Cycle",
-    "icon": "https://blackcode1242.github.io/dynamic-day-cycle/icon.svg",
+    "icon": "https://blackcode1242.github.io/dynamic-day-cycle/icon-v0.4.1.svg",
     "popover": "https://blackcode1242.github.io/dynamic-day-cycle/",
     "height": 620,
     "width": 420
